@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogRoot, AlertDialogTitle, AlertDialogTrigger } from "./AlertDialogBase";
 import { Button } from "./Button";
 import { Card } from "./Card";
+import { csvCell } from "./csvCell";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./DropdownMenu";
 import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon, CloseIcon, ColumnsIcon, DownloadIcon, EditIcon, ExternalIcon, EyeOffIcon, PlusIcon, SearchIcon, SortIcon, TrashIcon } from "./icons";
 import { Input } from "./Input";
@@ -137,11 +138,6 @@ type Order = "asc" | "desc";
 type Lines = "1" | "2" | "3" | "all";
 
 const LINES_CLASS: Record<Lines, string> = { "1": "line-clamp-1", "2": "line-clamp-2", "3": "line-clamp-3", all: "" };
-
-function csvCell(value: unknown) {
-  const text = value === null || value === undefined ? "" : String(value);
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
 
 /** Client-side table: search, filters, sort menu per column, show/hide columns, CSV export, text lines, collapsible rows and numbered pagination. */
 export function DataTable<T>({
