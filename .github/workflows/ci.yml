@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only dev and hotfix branches may target main
+        if: github.base_ref == 'main' && !(github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'dev' || startsWith(github.head_ref, 'hotfix/')))
+        run: |
+          echo "::error::Open this pull request against dev instead of main."
+          exit 1
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - if: github.event_name == 'pull_request'
+        run: npx --no -- commitlint --from "${{ github.event.pull_request.base.sha }}" --to "${{ github.event.pull_request.head.sha }}"
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm pack --dry-run
