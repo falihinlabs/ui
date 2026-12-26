@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://github.com/falihinlabs">
+  <a href="https://github.com/falihinlabs/ui">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/wordmark-dark.svg">
-      <img alt="Falihin Labs" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/wordmark-light.svg" width="360">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/logo-dark.svg">
+      <img alt="Falihin Labs/ui" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/logo-light.svg" width="420">
     </picture>
   </a>
 </p>
@@ -181,4 +181,15 @@ Please report vulnerabilities privately, as described in the [security policy](h
 
 Released under the [MIT License](https://github.com/falihinlabs/ui/blob/main/LICENSE).
 
-Copyright © 2026 [Falihin Labs](https://github.com/falihinlabs). The Falihin Labs name and logo are not covered by the MIT License.
+The Falihin Labs name and logos are not covered by the MIT License.
+
+<p align="center">
+  <a href="https://github.com/falihinlabs">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/falihin-labs-dark.svg">
+      <img alt="Falihin Labs" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/falihin-labs-light.svg" width="140">
+    </picture>
+  </a>
+  <br>
+  <sub>Copyright © 2026 Falihin Labs</sub>
+</p>
