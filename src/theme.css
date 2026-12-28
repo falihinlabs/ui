@@ -316,17 +316,20 @@
   }
 }
 
-/* Marquee: the content is duplicated, so moving half the width or height is one seamless loop. */
-.marquee-x {
-  animation: marquee-x 30s linear infinite;
-}
-.marquee-y {
-  animation: marquee-y 30s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-x,
+/* Marquee: the content is duplicated, so moving half the width or height is one seamless loop.
+   In a layer, because rules outside one beat every utility, also the one that pauses it. */
+@layer components {
+  .marquee-x {
+    animation: marquee-x 30s linear infinite;
+  }
   .marquee-y {
-    animation: none;
+    animation: marquee-y 30s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-x,
+    .marquee-y {
+      animation: none;
+    }
   }
 }
 
