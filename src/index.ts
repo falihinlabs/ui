@@ -4,6 +4,7 @@ export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 export { Carousel, CarouselItem } from "./Carousel";
 export { Checkbox } from "./Checkbox";
 export { Code } from "./Code";
+export { highlightCode, type CodePart, type CodeToken } from "./highlight";
 export { codeLanguages, extensionLanguage, extensionOf, languageOf, type CodeLanguage } from "./codeLanguages";
 export { Combobox, type ComboboxProps } from "./Combobox";
 export { visibleOptions, type ComboboxOption } from "./comboboxOptions";
@@ -36,6 +37,8 @@ export { BarChart, DonutChart, LineChart, Sparkline, type BarChartProps, type Ch
 export { DataTable, DataTableActions, type DataTableActionsProps, type DataTableColumn, type DataTableFilter, type DataTableLabels, type DataTableProps } from "./DataTable";
 export { ServerDataTable, type ServerDataTableFilter, type ServerDataTableProps, type ServerDataTableResult } from "./ServerDataTable";
 export { MultiCombobox, type MultiComboboxOption, type MultiComboboxProps } from "./MultiCombobox";
+export { PageLinks, type PageLinksProps } from "./PageLinks";
+export { TableOfContents, type TableOfContentsItem } from "./TableOfContents";
 export { PasswordInput } from "./PasswordInput";
 export { SaveButton, type SaveButtonProps } from "./SaveButton";
 export { TrendChart, type TrendPoint } from "./TrendChart";

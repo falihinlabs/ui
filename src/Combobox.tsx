@@ -93,7 +93,7 @@ export function Combobox({
           aria-controls={listId}
           aria-invalid={invalid || undefined}
           className={cn(
-            "flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-black/10 bg-bg pl-3 pr-4 text-left text-sm transition-colors dark:border-line",
+            "flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-black/10 bg-bg pl-3 pr-2.5 text-left text-sm transition-colors dark:border-line",
             "focus-visible:border-brand-500 focus-visible:outline-2 focus-visible:outline-brand-500/30",
             invalid && "border-danger",
             className,

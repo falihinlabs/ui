@@ -13,7 +13,7 @@ export function SelectTrigger({ className, children, ...props }: ComponentProps<
   return (
     <SelectPrimitive.Trigger
       className={cn(
-        "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-black/10 bg-bg pl-3 pr-4 text-sm text-fg transition-colors",
+        "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-black/10 bg-bg pl-3 pr-2.5 text-sm text-fg transition-colors",
         "focus-visible:border-brand-500 focus-visible:outline-2 focus-visible:outline-brand-500/30 data-[placeholder]:text-fg-faint",
         "disabled:cursor-not-allowed disabled:opacity-60 dark:border-line",
         className,
