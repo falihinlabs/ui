@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/falihinlabs/ui">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/logo-dark.svg">
-      <img alt="Falihin Labs/ui" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/logo-light.svg" width="420">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/ui-dark.svg">
+      <img alt="Falihin Labs/ui" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/ui-light.svg" width="160">
     </picture>
   </a>
 </p>
@@ -187,7 +187,7 @@ The Falihin Labs name and logos are not covered by the MIT License.
   <a href="https://github.com/falihinlabs">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/falihin-labs-dark.svg">
-      <img alt="Falihin Labs" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/falihin-labs-light.svg" width="140">
+      <img alt="Falihin Labs" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/falihin-labs-light.svg" width="180">
     </picture>
   </a>
   <br>
