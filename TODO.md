@@ -3,9 +3,9 @@
 ## 0.1.1-rc.3
 - [x] Set the version to `0.1.1-rc.3`
 - [x] Take new `components-light.png` and `components-dark.png`, the chevrons in them are at the old position
-- [ ] Read the package contents, then `npm stage publish --tag next`
-- [ ] Download the staged package and install it in another project
-- [ ] The owner approves it on npm
+- [x] Read the package contents, then `npm stage publish --tag next`
+- [x] Download the staged package and install it in another project
+- [x] The owner approves it on npm
 
 ## 0.1.1
 - [ ] Use `0.1.1-rc.3` on falihinlabs.com: `Code`, `TableOfContents`, `PageLinks` and the fields
