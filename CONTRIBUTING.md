@@ -39,6 +39,9 @@ Common types are `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci` and `c
 
 Maintainers only:
 
-1. Run `npm run version` on a release branch. It updates the version and `CHANGELOG.md`.
-2. Merge it into `dev`, then open a pull request from `dev` to `main`.
-3. After the merge, publish to npm, tag `vX.Y.Z` and create a GitHub release.
+1. On a branch from `dev`, set the version to `X.Y.Z-rc.N` and complete `CHANGELOG.md`.
+2. Read `npm pack --dry-run`, run `npm audit`, then upload with `npm stage publish --tag next`. The package is not public yet.
+3. Get it with `npm stage download <id>`, read it and install it in another project. Reject it if something is wrong, and continue with the next `rc`.
+4. Approve it with `npm stage approve <id>`.
+5. When the release candidate works, set the final version, open a pull request from `dev` to `main`, and publish the same way without `--tag next`.
+6. Tag `vX.Y.Z` and create a GitHub release.

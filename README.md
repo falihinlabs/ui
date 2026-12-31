@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://github.com/falihinlabs/ui">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/logo-dark.svg">
-      <img alt="Falihin Labs/ui" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/logo-light.svg" width="420">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/ui-dark.svg">
+      <img alt="Falihin Labs/ui" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/ui-light.svg" width="160">
     </picture>
   </a>
 </p>
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@falihinlabs/ui"><img alt="npm version" src="https://img.shields.io/npm/v/@falihinlabs/ui?style=flat-square&color=15171C"></a>
+  <a href="https://www.npmjs.com/package/@falihinlabs/ui"><img alt="npm version" src="https://img.shields.io/npm/v/@falihinlabs/ui?style=flat-square&logo=npm&logoColor=CB3837&color=15171C"></a>
   <a href="https://github.com/falihinlabs/ui/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/falihinlabs/ui/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <a href="https://github.com/falihinlabs/ui/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-15171C?style=flat-square"></a>
 </p>
@@ -135,23 +135,52 @@ The same table with rows loaded page by page. Search, filters and sorting are ha
 - It must return `{ rows, total, page, options }`.
 - Pass extra query parameters with `params`, and increase `reloadKey` to load the data again.
 
+### Code
+
+`Code` shows a file with its language, its colors and a copy button. The language comes from `file` or `lang`. The colors need no other package, and you can change them with the `--code-*` variables.
+
+```tsx
+<Code file="scan.sh" code={"nmap -p- 192.0.2.10"} />
+```
+
+To use another highlighter, pass its result as `children`. `highlightCode(code, language)` returns the colored parts if you want to draw them yourself.
+
+### Long pages
+
+`TableOfContents` marks the heading that is being read. `PageLinks` gives every page its own address, and takes the link of your router.
+
+```tsx
+import Link from "next/link";
+
+<TableOfContents items={[{ id: "install", text: "Install" }, { id: "usage", text: "Usage" }]} />
+<PageLinks page={3} pages={12} href="/blog?page={page}" linkAs={Link} />
+```
+
+<p align="center">
+  <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/code-dark.png">
+      <img alt="Code blocks in three languages, numbered pages, a table of contents and form fields" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/code-light.png" width="100%">
+    </picture>
+</p>
+
 ## Components
 
 | Category | Components |
 |---|---|
-| General | Alert, Avatar, Badge, Button, Card, Code, List, Marquee, Progress, Skeleton |
-| Forms | Checkbox, Combobox, Input, Label, MultiCombobox, PasswordInput, RadioGroup, SaveButton, Select, Switch, Textarea |
+| General | Alert, Avatar, Badge, Button, Card, Code, List, Marquee, Progress, ProgressCircle, Skeleton, StatCard |
+| Forms | Checkbox, Combobox, DatePicker, DateRangePicker, FileUpload, Input, Label, MultiCombobox, NumberInput, PasswordInput, RadioGroup, SaveButton, Select, Switch, Textarea |
 | Overlays | AlertDialog, Command, Dialog, DropdownMenu, Popover, Toast, Tooltip |
-| Layout | Accordion, Carousel, Tabs |
-| Data | DataTable, DataTableActions, SearchFilterBar, ServerDataTable |
+| Layout | Accordion, Breadcrumb, Carousel, PageLinks, TableOfContents, Tabs |
+| Data | DataTable, DataTableActions, SearchFilterBar, ServerDataTable, Table |
 | Charts | BarChart, DonutChart, LineChart, Sparkline, TrendChart |
-| Utilities | `cn`, `languageOf`, `matchesQuery`, `sortItems`, `visibleOptions` |
+| Utilities | `cn`, `highlightCode`, `languageOf`, `matchesQuery`, `sortItems`, `visibleOptions` |
 
 ## Theming
 
 `theme.css` defines the color tokens and component animations.
 
 - Tokens are available as Tailwind utilities, such as `bg-bg`, `text-fg-muted`, `border-line` and `bg-brand-600`: `brand-50` to `brand-900`, `success`, `warning`, `danger`, `info`, `bg`, `bg-subtle`, `bg-muted`, `fg`, `fg-muted`, `fg-faint`, `line`, `accent` and `accent-hover`.
+- The colors of `Code` are `--code-comment`, `--code-string`, `--code-name`, `--code-key`, `--code-keyword` and `--code-number`.
 - Dark mode is active when `<html>` has the `dark` class.
 - To use your own brand color, override `--color-brand-*` after importing the theme.
 
@@ -187,7 +216,7 @@ The Falihin Labs name and logos are not covered by the MIT License.
   <a href="https://github.com/falihinlabs">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/falihin-labs-dark.svg">
-      <img alt="Falihin Labs" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/falihin-labs-light.svg" width="140">
+      <img alt="Falihin Labs" src="https://raw.githubusercontent.com/falihinlabs/ui/main/.github/assets/falihin-labs-light.svg" width="180">
     </picture>
   </a>
   <br>

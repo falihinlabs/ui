@@ -91,3 +91,15 @@ export function EyeIcon(props: SVGProps<SVGSVGElement>) {
 export function PlusIcon(props: SVGProps<SVGSVGElement>) {
   return <Svg {...props}><path d="M12 5v14M5 12h14" /></Svg>;
 }
+
+export function MinusIcon(props: SVGProps<SVGSVGElement>) {
+  return <Svg {...props}><path d="M5 12h14" /></Svg>;
+}
+
+export function CalendarIcon(props: SVGProps<SVGSVGElement>) {
+  return <Svg {...props}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></Svg>;
+}
+
+export function UploadIcon(props: SVGProps<SVGSVGElement>) {
+  return <Svg {...props}><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></Svg>;
+}

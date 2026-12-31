@@ -44,7 +44,7 @@ export function MultiCombobox({ label, icon, id, options, picked, onChange, clea
           variant="outline"
           aria-label={icon ? label : [label, ...chosen.map((option) => option.label)].join(", ")}
           title={icon ? label : undefined}
-          className={cn(icon && "w-10 px-0", id && "h-auto min-h-11 w-full justify-start pl-3 pr-4 font-normal", className)}
+          className={cn(icon && "w-10 px-0", id && "h-auto min-h-11 w-full justify-start pl-3 pr-2.5 font-normal", className)}
         >
           {icon ?? (
             <>

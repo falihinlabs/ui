@@ -13,6 +13,12 @@
   --line: #e2e8f0;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
+  --code-comment: #57606a;
+  --code-string: #8a4600;
+  --code-name: #116329;
+  --code-key: #0550ae;
+  --code-keyword: #b3123b;
+  --code-number: #7a3fd0;
 }
 
 .dark {
@@ -25,6 +31,12 @@
   --line: #1e293b;
   --accent: #60a5fa;
   --accent-hover: #93c5fd;
+  --code-comment: #94a3b8;
+  --code-string: #ffd479;
+  --code-name: #7ee787;
+  --code-key: #79c0ff;
+  --code-keyword: #ff9b85;
+  --code-number: #f2a6ff;
 }
 
 @theme {
@@ -298,6 +310,23 @@
   }
 }
 
+@keyframes progress-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.progress-spin {
+  animation: progress-spin 0.9s linear infinite;
+}
+
+/* Slower instead of still, because a still ring looks like a stuck page. */
+@media (prefers-reduced-motion: reduce) {
+  .progress-spin {
+    animation-duration: 3s;
+  }
+}
+
 @keyframes marquee-x {
   from {
     transform: translateX(0);
@@ -316,17 +345,20 @@
   }
 }
 
-/* Marquee: the content is duplicated, so moving half the width or height is one seamless loop. */
-.marquee-x {
-  animation: marquee-x 30s linear infinite;
-}
-.marquee-y {
-  animation: marquee-y 30s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-x,
+/* Marquee: the content is duplicated, so moving half the width or height is one seamless loop.
+   In a layer, because rules outside one beat every utility, also the one that pauses it. */
+@layer components {
+  .marquee-x {
+    animation: marquee-x 30s linear infinite;
+  }
   .marquee-y {
-    animation: none;
+    animation: marquee-y 30s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-x,
+    .marquee-y {
+      animation: none;
+    }
   }
 }
 

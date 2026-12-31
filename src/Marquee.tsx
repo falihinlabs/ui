@@ -6,6 +6,7 @@ type MarqueeProps = HTMLAttributes<HTMLDivElement> & {
   duration?: number;
   reverse?: boolean;
   vertical?: boolean;
+  /** Also pauses while something inside has the keyboard focus. */
   pauseOnHover?: boolean;
 };
 
@@ -15,7 +16,7 @@ export function Marquee({ className, children, duration = 30, reverse = false, v
   return (
     <div className={cn("group overflow-hidden", className)} {...props}>
       <div
-        className={cn("marquee-track flex w-max", vertical ? "marquee-y flex-col" : "marquee-x", pauseOnHover && "group-hover:[animation-play-state:paused]")}
+        className={cn("marquee-track flex w-max", vertical ? "marquee-y flex-col" : "marquee-x", pauseOnHover && "group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused]")}
         style={{ animationDuration: `${duration}s`, animationDirection: reverse ? "reverse" : "normal" }}
       >
         <div className={group}>{children}</div>

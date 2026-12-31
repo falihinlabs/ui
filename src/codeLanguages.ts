@@ -23,7 +23,7 @@ export const codeLanguages: Record<string, CodeLanguage> = {
   xml: { name: "XML", tone: "neutral" },
   markdown: { name: "Markdown", tone: "neutral" },
   mdx: { name: "MDX", tone: "warning" },
-  text: { name: "Teks", tone: "neutral" },
+  text: { name: "Text", tone: "neutral" },
   bash: { name: "Bash", tone: "success" },
   powershell: { name: "PowerShell", tone: "info" },
   rust: { name: "Rust", tone: "danger" },
