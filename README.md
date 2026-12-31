@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  <a href="https://ui.falihinlabs.com"><b>Documentation and live examples</b></a>
+</p>
+
+<p align="center">
   <a href="https://www.npmjs.com/package/@falihinlabs/ui"><img alt="npm version" src="https://img.shields.io/npm/v/@falihinlabs/ui?style=flat-square&logo=npm&logoColor=CB3837&color=15171C"></a>
   <a href="https://github.com/falihinlabs/ui/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/falihinlabs/ui/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <a href="https://github.com/falihinlabs/ui/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-15171C?style=flat-square"></a>
@@ -174,6 +178,8 @@ import Link from "next/link";
 | Data | DataTable, DataTableActions, SearchFilterBar, ServerDataTable, Table |
 | Charts | BarChart, DonutChart, LineChart, Sparkline, TrendChart |
 | Utilities | `cn`, `highlightCode`, `languageOf`, `matchesQuery`, `sortItems`, `visibleOptions` |
+
+Every component has a page with examples and its props on [ui.falihinlabs.com](https://ui.falihinlabs.com).
 
 ## Theming
 
