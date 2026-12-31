@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addDays, addMonths, clampDate, formatDate, isDate, today, weeksOf } from "./calendar.ts";
+import { addDays, addMonths, clampDate, formatDate, formatDateRange, isDate, today, weeksOf } from "./calendar.ts";
 
 test("only real days are dates", () => {
   for (const date of ["2026-12-31", "2028-02-29"]) assert.ok(isDate(date), date);
@@ -31,5 +31,6 @@ test("weeks are full and start on the chosen day", () => {
 test("today is the local day, and formatting keeps the day", () => {
   assert.equal(today(new Date(2026, 11, 31, 23, 59)), "2026-12-31");
   assert.equal(formatDate("2026-12-31", "en-US", { dateStyle: "long" }), "December 31, 2026");
+  assert.match(formatDateRange("2027-03-08", "2027-03-26", "en-US"), /^Mar 8\s–\s26, 2027$/);
   assert.deepEqual([clampDate("2026-01-01", "2026-02-01"), clampDate("2026-05-01", undefined, "2026-04-01"), clampDate("2026-03-01", "2026-02-01", "2026-04-01")], ["2026-02-01", "2026-04-01", "2026-03-01"]);
 });

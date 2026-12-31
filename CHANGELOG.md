@@ -13,5 +13,5 @@
 - The "Show more" row of Combobox follows `LocaleProvider`. It was always Indonesian.
 - The tooltip of LineChart and BarChart sits above the point and glides to the next one. Sparkline has a tooltip too, with optional `labels`.
 - New component ProgressCircle: a ring with a percentage, or a spinner without `value`. Progress has a `size`.
-- New components: StatCard, FileUpload, Breadcrumb, DatePicker and NumberInput.
+- New components: StatCard, FileUpload, Breadcrumb, DatePicker, DateRangePicker, NumberInput and Table.
 - `url` of ServerDataTable can be a function that loads the rows. Input takes a `ref`.

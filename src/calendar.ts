@@ -40,3 +40,6 @@ export function weeksOf(date: string, firstDay: number): string[][] {
 export const clampDate = (date: string, min?: string, max?: string) => (min && date < min ? min : max && date > max ? max : date);
 
 export const formatDate = (date: string, locale: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(toTime(date));
+
+/** `Mar 8 – 26, 2027`. */
+export const formatDateRange = (from: string, to: string, locale: string) => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).formatRange(toTime(from), toTime(to));
