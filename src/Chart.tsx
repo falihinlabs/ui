@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type PointerEvent, type ReactNode } from "react";
 import { cn } from "./lib/cn";
 
 export type ChartPoint = { label: string; value: number };
@@ -86,12 +86,39 @@ function Frame({ labels, max, h, xAt, children }: { labels: string[]; max: numbe
   );
 }
 
-function Tip({ left, label, rows }: { left: number; label: string; rows: { name: string; value: number; color: string }[] }) {
+type Hover = { index: number; visible: boolean; slide: boolean };
+
+/** The hovered point. It is kept after the mouse leaves, so the tooltip fades out where it was. */
+function useHover() {
+  const [hover, setHover] = useState<Hover | null>(null);
+  return {
+    hover,
+    active: hover?.visible ? hover.index : null,
+    // The first time the tooltip appears in place; after that it slides.
+    show: (index: number) => setHover((now) => (now?.visible && now.index === index ? now : { index, visible: true, slide: now?.visible ?? false })),
+    hide: () => setHover((now) => now && { ...now, visible: false }),
+  };
+}
+
+const glide = ({ visible, slide }: Hover) => cn("ease-out motion-reduce:transition-none", slide ? "transition-all duration-200" : "transition-opacity duration-150", visible ? "opacity-100" : "opacity-0");
+
+/** Sits above a point at `x` and `y`, in percent. Shifted by its own position, so it never leaves the sides. */
+function Tip({ hover, x, y, className, children }: { hover: Hover; x: number; y: number; className?: string; children: ReactNode }) {
   return (
     <div
-      className="pointer-events-none absolute top-0 z-10 min-w-28 rounded-lg border border-black/10 bg-bg px-3 py-2 text-xs shadow-lg dark:border-line"
-      style={{ left: `${Math.min(86, Math.max(14, left))}%`, transform: "translateX(-50%)" }}
+      aria-hidden
+      data-chart-tooltip
+      className={cn("pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-black/10 bg-bg px-3 py-2 text-xs shadow-lg dark:border-line", glide(hover), className)}
+      style={{ left: `${x}%`, top: `${y}%`, transform: `translate(${-x}%, calc(-100% - 12px))` }}
     >
+      {children}
+    </div>
+  );
+}
+
+function TipRows({ label, rows }: { label: string; rows: { name: string; value: number; color: string }[] }) {
+  return (
+    <>
       <p className="mb-1 font-semibold text-fg">{label}</p>
       {rows.map((r) => (
         <p key={r.name} className="flex items-center justify-between gap-4 text-fg-muted">
@@ -102,7 +129,7 @@ function Tip({ left, label, rows }: { left: number; label: string; rows: { name:
           <span className="font-semibold tabular-nums text-fg">{r.value}</span>
         </p>
       ))}
-    </div>
+    </>
   );
 }
 
@@ -131,7 +158,7 @@ export type LineChartProps = CartesianProps & {
 /** One or more lines with a gradient area, y axis, hover crosshair and a tooltip listing every series. */
 export function LineChart({ area = true, smooth = true, height = 220, legend = true, className, ...input }: LineChartProps) {
   const id = useId();
-  const [hover, setHover] = useState<number | null>(null);
+  const { hover, active, show, hide } = useHover();
   const { labels, series } = normalize(input);
   const n = labels.length;
   const h = height;
@@ -144,8 +171,12 @@ export function LineChart({ area = true, smooth = true, height = 220, legend = t
   return (
     <div className={className}>
       {legend && series.length > 1 ? <Legend series={series} /> : null}
-      <div className="relative" onMouseLeave={() => setHover(null)}>
-        {hover !== null ? <Tip left={(xAt(hover) / W) * 100} label={labels[hover] ?? ""} rows={series.map((s, i) => ({ name: s.name, value: s.data[hover] ?? 0, color: colorOf(s.color, i) }))} /> : null}
+      <div className="relative" onMouseLeave={hide}>
+        {hover && hover.index < n ? (
+          <Tip hover={hover} x={(xAt(hover.index) / W) * 100} y={(yAt(Math.max(0, ...series.map((s) => s.data[hover.index] ?? 0))) / h) * 100}>
+            <TipRows label={labels[hover.index] ?? ""} rows={series.map((s, i) => ({ name: s.name, value: s.data[hover.index] ?? 0, color: colorOf(s.color, i) }))} />
+          </Tip>
+        ) : null}
         <svg viewBox={`0 0 ${W} ${h}`} className="h-auto w-full overflow-visible" role="img" aria-label={series.map((s) => s.name).join(", ") + " chart"}>
           <defs>
             {series.map((s, i) => (
@@ -156,7 +187,7 @@ export function LineChart({ area = true, smooth = true, height = 220, legend = t
             ))}
           </defs>
           <Frame labels={labels} max={max} h={h} xAt={xAt}>
-            {hover !== null ? <line x1={xAt(hover)} x2={xAt(hover)} y1={PAD.t} y2={bottom} strokeWidth={1} strokeDasharray="3 4" className="stroke-fg-muted" /> : null}
+            {hover && hover.index < n ? <line x1={0} x2={0} y1={PAD.t} y2={bottom} strokeWidth={1} strokeDasharray="3 4" className={cn("stroke-fg-muted", glide(hover))} style={{ transform: `translateX(${xAt(hover.index)}px)` }} /> : null}
             {series.map((s, i) => {
               const pts = s.data.map((v, j) => [xAt(j), yAt(v)] as [number, number]);
               const d = curve(pts, smooth);
@@ -165,13 +196,13 @@ export function LineChart({ area = true, smooth = true, height = 220, legend = t
                   {area && pts.length > 1 ? <path d={`${d} L${xAt(n - 1)},${bottom} L${xAt(0)},${bottom} Z`} fill={`url(#${id}-${i})`} className="chart-fade" /> : null}
                   <path d={d} pathLength={1} fill="none" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" stroke={colorOf(s.color, i)} className="chart-draw" />
                   {pts.map(([x, y], j) =>
-                    dots || hover === j ? <circle key={j} cx={x} cy={y} r={hover === j ? 5.5 : 4} strokeWidth={2.5} stroke={colorOf(s.color, i)} className="fill-bg chart-fade" /> : null,
+                    dots || active === j ? <circle key={j} cx={x} cy={y} r={active === j ? 5.5 : 4} strokeWidth={2.5} stroke={colorOf(s.color, i)} className="fill-bg chart-fade transition-[r] duration-200" /> : null,
                   )}
                 </g>
               );
             })}
             {labels.map((_, i) => (
-              <rect key={i} x={xAt(i) - (W - PAD.l - PAD.r) / n / 2} y={0} width={(W - PAD.l - PAD.r) / n} height={h} fill="transparent" onMouseEnter={() => setHover(i)} />
+              <rect key={i} x={xAt(i) - (W - PAD.l - PAD.r) / n / 2} y={0} width={(W - PAD.l - PAD.r) / n} height={h} fill="transparent" onMouseEnter={() => show(i)} />
             ))}
           </Frame>
         </svg>
@@ -187,7 +218,7 @@ export type BarChartProps = CartesianProps & {
 
 /** Grouped or stacked bars with a y axis, hover highlight and the same tooltip as LineChart. */
 export function BarChart({ stacked = false, height = 220, legend = true, className, ...input }: BarChartProps) {
-  const [hover, setHover] = useState<number | null>(null);
+  const { hover, active, show, hide } = useHover();
   const { labels, series } = normalize(input);
   const n = labels.length;
   const h = height;
@@ -202,15 +233,19 @@ export function BarChart({ stacked = false, height = 220, legend = true, classNa
   return (
     <div className={className}>
       {legend && series.length > 1 ? <Legend series={series} /> : null}
-      <div className="relative" onMouseLeave={() => setHover(null)}>
-        {hover !== null ? <Tip left={(xAt(hover) / W) * 100} label={labels[hover] ?? ""} rows={series.map((s, i) => ({ name: s.name, value: s.data[hover] ?? 0, color: colorOf(s.color, i) }))} /> : null}
+      <div className="relative" onMouseLeave={hide}>
+        {hover && hover.index < n ? (
+          <Tip hover={hover} x={(xAt(hover.index) / W) * 100} y={((bottom - unit(stacked ? totals[hover.index]!.reduce((a, b) => a + b, 0) : Math.max(...totals[hover.index]!))) / h) * 100}>
+            <TipRows label={labels[hover.index] ?? ""} rows={series.map((s, i) => ({ name: s.name, value: s.data[hover.index] ?? 0, color: colorOf(s.color, i) }))} />
+          </Tip>
+        ) : null}
         <svg viewBox={`0 0 ${W} ${h}`} className="h-auto w-full overflow-visible" role="img" aria-label={series.map((s) => s.name).join(", ") + " chart"}>
           <Frame labels={labels} max={max} h={h} xAt={xAt}>
             {labels.map((_, i) => {
               let offset = 0;
               return (
-                <g key={i} onMouseEnter={() => setHover(i)}>
-                  <rect x={PAD.l + band * i} y={PAD.t} width={band} height={bottom - PAD.t} className={cn("transition-opacity", hover === i ? "fill-fg/[0.06]" : "fill-transparent")} />
+                <g key={i} onMouseEnter={() => show(i)}>
+                  <rect x={PAD.l + band * i} y={PAD.t} width={band} height={bottom - PAD.t} className={cn("transition-opacity", active === i ? "fill-fg/[0.06]" : "fill-transparent")} />
                   {series.map((s, j) => {
                     const v = s.data[i] ?? 0;
                     const bh = Math.max(v > 0 ? 3 : 0, unit(v));
@@ -226,7 +261,7 @@ export function BarChart({ stacked = false, height = 220, legend = true, classNa
                         height={bh}
                         rx={4}
                         fill={colorOf(s.color, j)}
-                        opacity={hover === null || hover === i ? 1 : 0.45}
+                        opacity={hover === null || active === i ? 1 : 0.45}
                         className="chart-grow transition-opacity"
                         style={{ animationDelay: `${i * 30}ms` }}
                       />
@@ -301,9 +336,10 @@ export function DonutChart({ data, centerLabel = "Total", className }: DonutChar
   );
 }
 
-/** Tiny line with no axes, for tables and stat cards. */
-export function Sparkline({ values, color, className }: { values: number[]; color?: string; className?: string }) {
+/** Tiny line with no axes, for tables and stat cards. Hover shows the value, with its label when `labels` is given. */
+export function Sparkline({ values, labels, color, className }: { values: number[]; labels?: string[]; color?: string; className?: string }) {
   const id = useId();
+  const { hover, show, hide } = useHover();
   const max = Math.max(1, ...values);
   const min = Math.min(0, ...values);
   const w = 100;
@@ -311,16 +347,35 @@ export function Sparkline({ values, color, className }: { values: number[]; colo
   const pts = values.map((v, i) => [values.length <= 1 ? w / 2 : (i / (values.length - 1)) * w, h - 2 - ((v - min) / (max - min || 1)) * (h - 4)] as [number, number]);
   const d = curve(pts, true);
   const c = color ?? COLORS[0];
+  const point = hover ? pts[hover.index] : undefined;
+
+  function onPointer(event: PointerEvent<HTMLDivElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    const index = Math.round(((event.clientX - box.left) / box.width) * (values.length - 1));
+    if (values.length > 0) show(Math.min(values.length - 1, Math.max(0, index)));
+  }
+
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={cn("h-7 w-24", className)} role="img" aria-label="Trend">
-      <defs>
-        <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor={c} stopOpacity={0.3} />
-          <stop offset="100%" stopColor={c} stopOpacity={0} />
-        </linearGradient>
-      </defs>
-      {pts.length > 1 ? <path d={`${d} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} className="chart-fade" /> : null}
-      <path d={d} pathLength={1} fill="none" stroke={c} strokeWidth={2} strokeLinecap="round" vectorEffect="non-scaling-stroke" className="chart-draw" />
-    </svg>
+    <div className={cn("relative h-7 w-24", className)} onPointerMove={onPointer} onPointerDown={onPointer} onPointerLeave={hide}>
+      <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="h-full w-full" role="img" aria-label="Trend">
+        <defs>
+          <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor={c} stopOpacity={0.3} />
+            <stop offset="100%" stopColor={c} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        {pts.length > 1 ? <path d={`${d} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} className="chart-fade" /> : null}
+        <path d={d} pathLength={1} fill="none" stroke={c} strokeWidth={2} strokeLinecap="round" vectorEffect="non-scaling-stroke" className="chart-draw" />
+      </svg>
+      {hover && point ? (
+        <>
+          <span aria-hidden className={cn("pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg", glide(hover))} style={{ left: `${point[0]}%`, top: `${(point[1] / h) * 100}%`, background: c }} />
+          <Tip hover={hover} x={point[0]} y={(point[1] / h) * 100} className="px-2 py-1">
+            {labels?.[hover.index] ? <span className="mr-2 text-fg-muted">{labels[hover.index]}</span> : null}
+            <span className="font-semibold tabular-nums text-fg">{values[hover.index]}</span>
+          </Tip>
+        </>
+      ) : null}
+    </div>
   );
 }
