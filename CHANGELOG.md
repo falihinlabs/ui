@@ -11,3 +11,4 @@
 - New components: TableOfContents and PageLinks.
 - The chevrons of Select, Combobox and MultiCombobox and the eye of PasswordInput sit closer to the edge.
 - The "Show more" row of Combobox follows `LocaleProvider`. It was always Indonesian.
+- The tooltip of LineChart and BarChart sits above the point and glides to the next one. Sparkline has a tooltip too, with optional `labels`.
