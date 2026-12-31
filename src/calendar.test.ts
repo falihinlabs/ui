@@ -31,6 +31,6 @@ test("weeks are full and start on the chosen day", () => {
 test("today is the local day, and formatting keeps the day", () => {
   assert.equal(today(new Date(2026, 11, 31, 23, 59)), "2026-12-31");
   assert.equal(formatDate("2026-12-31", "en-US", { dateStyle: "long" }), "December 31, 2026");
-  assert.match(formatDateRange("2027-03-08", "2027-03-26", "en-US"), /^Mar 8\s–\s26, 2027$/);
+  assert.equal(formatDateRange("2027-03-08", "2027-03-26", "en-US"), "Mar 8 – 26, 2027");
   assert.deepEqual([clampDate("2026-01-01", "2026-02-01"), clampDate("2026-05-01", undefined, "2026-04-01"), clampDate("2026-03-01", "2026-02-01", "2026-04-01")], ["2026-02-01", "2026-04-01", "2026-03-01"]);
 });

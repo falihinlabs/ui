@@ -140,6 +140,25 @@ type Lines = "1" | "2" | "3" | "all";
 const LINES_CLASS: Record<Lines, string> = { "1": "line-clamp-1", "2": "line-clamp-2", "3": "line-clamp-3", all: "" };
 
 /** Client-side table: search, filters, sort menu per column, show/hide columns, CSV export, text lines, collapsible rows and numbered pagination. */
+/** Shared with ServerDataTable, like TableSearch, ColumnPicker and AddButton. */
+export function TableTitle({ title, description }: { title?: string; description?: string }) {
+  return (
+    <div className="border-b border-black/8 px-4 py-4 dark:border-line">
+      {title ? <h2 className="text-base font-semibold text-fg">{title}</h2> : null}
+      {description ? <p className="text-sm text-fg-muted">{description}</p> : null}
+    </div>
+  );
+}
+
+export function TableSearch({ value, onChange, placeholder, label = placeholder, maxLength }: { value: string; onChange: (text: string) => void; placeholder: string; label?: string; maxLength?: number }) {
+  return (
+    <div className="relative w-full sm:w-72">
+      <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-faint" />
+      <Input type="search" value={value} maxLength={maxLength} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} aria-label={label} className="pl-9" />
+    </div>
+  );
+}
+
 export function DataTable<T>({
   columns,
   rows,
@@ -212,29 +231,20 @@ export function DataTable<T>({
     <TooltipProvider>
       <Card className={cn("overflow-hidden p-0", className)}>
         {title || description ? (
-          <div className="border-b border-black/8 px-4 py-4 dark:border-line">
-            {title ? <h2 className="text-base font-semibold text-fg">{title}</h2> : null}
-            {description ? <p className="text-sm text-fg-muted">{description}</p> : null}
-          </div>
+          <TableTitle title={title} description={description} />
         ) : null}
 
         {compact ? null : (
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/8 px-4 py-3 dark:border-line">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="relative w-full sm:w-72">
-                <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-faint" />
-                <Input
-                  type="search"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setPage(1);
-                  }}
-                  placeholder={l.search}
-                  aria-label={l.search}
-                  className="pl-9"
-                />
-              </div>
+              <TableSearch
+                value={query}
+                onChange={(text) => {
+                  setQuery(text);
+                  setPage(1);
+                }}
+                placeholder={l.search}
+              />
               {filters.map((f) => (
                 <MultiCombobox
                   key={f.id}

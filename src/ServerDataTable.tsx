@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "./Button";
 import { Card } from "./Card";
-import { AddButton, ColumnPicker, DataTable, tableLabels, type DataTableColumn, type DataTableLabels } from "./DataTable";
-import { ArrowDownIcon, ArrowUpIcon, SearchIcon, SortIcon } from "./icons";
-import { Input } from "./Input";
+import { AddButton, ColumnPicker, DataTable, TableSearch, TableTitle, tableLabels, type DataTableColumn, type DataTableLabels } from "./DataTable";
+import { ArrowDownIcon, ArrowUpIcon, SortIcon } from "./icons";
 import { useLocale } from "./locale";
 import { MultiCombobox, type MultiComboboxOption } from "./MultiCombobox";
 import { Pagination } from "./Pagination";
@@ -119,15 +118,9 @@ export function ServerDataTable<T>({ url, params: extra, title, description, col
 
   return (
     <Card className="overflow-hidden p-0" aria-busy={loading}>
-      <div className="border-b border-black/8 px-4 py-4 dark:border-line">
-        <h2 className="text-base font-semibold text-fg">{title}</h2>
-        {description ? <p className="text-sm text-fg-muted">{description}</p> : null}
-      </div>
+      <TableTitle title={title} description={description} />
       <div className="flex flex-wrap items-center gap-2 border-b border-black/8 px-4 py-3 dark:border-line">
-        <div className="relative w-full sm:w-72">
-          <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-faint" />
-          <Input type="search" value={typed} maxLength={100} onChange={(event) => setTyped(event.target.value)} placeholder={labels.search} aria-label={`${labels.search} ${title}`} className="pl-9" />
-        </div>
+        <TableSearch value={typed} maxLength={100} onChange={setTyped} placeholder={labels.search} label={`${labels.search} ${title}`} />
         {filters.map((filter) => (
           <MultiCombobox
             key={filter.id}

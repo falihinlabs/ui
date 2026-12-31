@@ -41,5 +41,6 @@ export const clampDate = (date: string, min?: string, max?: string) => (min && d
 
 export const formatDate = (date: string, locale: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(toTime(date));
 
-/** `Mar 8 – 26, 2027`. */
-export const formatDateRange = (from: string, to: string, locale: string) => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).formatRange(toTime(from), toTime(to));
+/** `Mar 8 – 26, 2027`. Node.js and browsers put different spaces around the dash, which would break hydration. */
+export const formatDateRange = (from: string, to: string, locale: string) =>
+  new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).formatRange(toTime(from), toTime(to)).replace(/\s+/g, " ");
