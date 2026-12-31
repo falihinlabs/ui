@@ -30,8 +30,8 @@ export type ComboboxProps = {
 };
 
 const TEXT = {
-  en: { choose: "Choose...", search: "Search...", empty: "No results." },
-  id: { choose: "Pilih...", search: "Cari...", empty: "Tidak ada hasil." },
+  en: { choose: "Choose...", search: "Search...", empty: "No results.", more: (count: number, left: number) => `Show ${count} more (${left.toLocaleString("en-US")} left)` },
+  id: { choose: "Pilih...", search: "Cari...", empty: "Tidak ada hasil.", more: (count: number, left: number) => `Lihat ${count} lainnya (${left.toLocaleString("id-ID")} tersisa)` },
 };
 
 export function Combobox({
@@ -131,7 +131,7 @@ export function Combobox({
               ))}
               {hidden > 0 && !loading ? (
                 <CommandItem value="__more__" onSelect={() => setVisible((count) => count + step)}>
-                  <span className="flex-1 font-semibold text-brand-600">Lihat {Math.min(step, hidden)} lainnya ({hidden.toLocaleString("id-ID")} tersisa)</span>
+                  <span className="flex-1 font-semibold text-brand-600">{text.more(Math.min(step, hidden), hidden)}</span>
                 </CommandItem>
               ) : null}
             </CommandGroup>

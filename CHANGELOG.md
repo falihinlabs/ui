@@ -10,3 +10,4 @@
 - Code colors 22 languages without another package, says when copying failed, and its texts follow `LocaleProvider`. `highlightCode` returns the colored parts.
 - New components: TableOfContents and PageLinks.
 - The chevrons of Select, Combobox and MultiCombobox and the eye of PasswordInput sit closer to the edge.
+- The "Show more" row of Combobox follows `LocaleProvider`. It was always Indonesian.
