@@ -1,7 +1,7 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, Ref } from "react";
 import { cn } from "./lib/cn";
 
-export type InputProps = InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean };
+export type InputProps = InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean; ref?: Ref<HTMLInputElement> };
 
 export function Input({ className, invalid, type = "text", ...props }: InputProps) {
   return (
