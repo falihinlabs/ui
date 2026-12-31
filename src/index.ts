@@ -29,7 +29,7 @@ export { Tooltip, TooltipProvider, type TooltipProps } from "./Tooltip";
 export { cn } from "./lib/cn";
 export { matchesQuery, sortItems, type SortMode } from "./sort";
 export { Alert, AlertDescription, AlertTitle, type AlertProps } from "./Alert";
-export { Progress, type ProgressProps } from "./Progress";
+export { Progress, ProgressCircle, type ProgressCircleProps, type ProgressProps } from "./Progress";
 export { RadioGroup, RadioGroupItem } from "./RadioGroup";
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./Tabs";
 export { ToastProvider, useToast, type ToastInput, type ToastTone, type ToastPosition } from "./Toast";

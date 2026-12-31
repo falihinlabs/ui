@@ -310,6 +310,23 @@
   }
 }
 
+@keyframes progress-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.progress-spin {
+  animation: progress-spin 0.9s linear infinite;
+}
+
+/* Slower instead of still, because a still ring looks like a stuck page. */
+@media (prefers-reduced-motion: reduce) {
+  .progress-spin {
+    animation-duration: 3s;
+  }
+}
+
 @keyframes marquee-x {
   from {
     transform: translateX(0);
