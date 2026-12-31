@@ -1,6 +1,11 @@
 export { AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogRoot, AlertDialogTitle, AlertDialogTrigger } from "./AlertDialogBase";
 export { AlertDialogProvider, useAlertDialog, type ConfirmOptions } from "./AlertDialogProvider";
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./Accordion";
+export { Breadcrumb, type BreadcrumbItem, type BreadcrumbProps } from "./Breadcrumb";
+export { DatePicker, type DatePickerProps } from "./DatePicker";
+export { FileUpload, type FileUploadProps } from "./FileUpload";
+export { NumberInput, type NumberInputProps } from "./NumberInput";
+export { StatCard, type StatCardProps } from "./StatCard";
 export { Carousel, CarouselItem } from "./Carousel";
 export { Checkbox } from "./Checkbox";
 export { Code } from "./Code";

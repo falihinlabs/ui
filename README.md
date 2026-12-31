@@ -167,10 +167,10 @@ import Link from "next/link";
 
 | Category | Components |
 |---|---|
-| General | Alert, Avatar, Badge, Button, Card, Code, List, Marquee, Progress, ProgressCircle, Skeleton |
-| Forms | Checkbox, Combobox, Input, Label, MultiCombobox, PasswordInput, RadioGroup, SaveButton, Select, Switch, Textarea |
+| General | Alert, Avatar, Badge, Button, Card, Code, List, Marquee, Progress, ProgressCircle, Skeleton, StatCard |
+| Forms | Checkbox, Combobox, DatePicker, FileUpload, Input, Label, MultiCombobox, NumberInput, PasswordInput, RadioGroup, SaveButton, Select, Switch, Textarea |
 | Overlays | AlertDialog, Command, Dialog, DropdownMenu, Popover, Toast, Tooltip |
-| Layout | Accordion, Carousel, PageLinks, TableOfContents, Tabs |
+| Layout | Accordion, Breadcrumb, Carousel, PageLinks, TableOfContents, Tabs |
 | Data | DataTable, DataTableActions, SearchFilterBar, ServerDataTable |
 | Charts | BarChart, DonutChart, LineChart, Sparkline, TrendChart |
 | Utilities | `cn`, `highlightCode`, `languageOf`, `matchesQuery`, `sortItems`, `visibleOptions` |

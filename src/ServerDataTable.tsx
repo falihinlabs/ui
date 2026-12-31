@@ -20,8 +20,8 @@ export type ServerDataTableFilter = { id: string; label: string; options?: Multi
 export type ServerDataTableResult<T> = { rows: T[]; total: number; page: number; options: Record<string, string[]> };
 
 export type ServerDataTableProps<T> = {
-  /** Called with `page`, `pageSize`, `search`, `sort`, `order`, `lang` and one `filter.<id>` (comma separated) per active filter. */
-  url: string;
+  /** An address, or a function that loads the rows itself. Called with `page`, `pageSize`, `search`, `sort`, `order`, `lang` and one `filter.<id>` (comma separated) per active filter. */
+  url: string | ((params: URLSearchParams, signal: AbortSignal) => Promise<ServerDataTableResult<T>>);
   /** Extra query parameters. */
   params?: Record<string, string>;
   title: string;
@@ -59,13 +59,15 @@ export function ServerDataTable<T>({ url, params: extra, title, description, col
   const [loaded, setLoaded] = useState<{ key: string; data: ServerDataTableResult<T> | null } | null>(null);
   const [last, setLast] = useState<ServerDataTableResult<T> | null>(null);
   const notify = useRef(onRows);
+  const load = useRef(url);
   useEffect(() => {
     notify.current = onRows;
+    load.current = url;
   });
 
   const params = new URLSearchParams({ ...query, page: String(query.page), pageSize: String(query.pageSize), lang: locale, ...extra });
   for (const [id, values] of Object.entries(picked)) if (values.length > 0) params.set(`filter.${id}`, values.join(","));
-  const address = `${url}?${params}`;
+  const address = `${typeof url === "string" ? url : ""}?${params}`;
   const key = `${address}#${reloadKey}.${retry}`;
   const loading = loaded?.key !== key;
   const failed = !loading && loaded.data === null;
@@ -73,7 +75,11 @@ export function ServerDataTable<T>({ url, params: extra, title, description, col
   useEffect(() => {
     const abort = new AbortController();
     const wait = new Promise((resolve) => setTimeout(resolve, MIN_SKELETON_MS));
-    const request = fetch(address, { signal: abort.signal }).then((response) => (response.ok ? (response.json() as Promise<ServerDataTableResult<T>>) : null)).catch(() => null);
+    const own = load.current;
+    const request = (typeof own === "function"
+      ? Promise.resolve().then(() => own(new URLSearchParams(address.slice(1)), abort.signal))
+      : fetch(address, { signal: abort.signal }).then((response) => (response.ok ? (response.json() as Promise<ServerDataTableResult<T>>) : null))
+    ).catch(() => null);
     void Promise.all([request, wait]).then(([data]) => {
       if (abort.signal.aborted) return;
       setLoaded({ key, data });
