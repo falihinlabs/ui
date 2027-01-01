@@ -175,7 +175,7 @@ import Link from "next/link";
 | Forms | Checkbox, Combobox, DatePicker, DateRangePicker, FileUpload, Input, Label, MultiCombobox, NumberInput, PasswordInput, RadioGroup, SaveButton, Select, Switch, Textarea |
 | Overlays | AlertDialog, Command, Dialog, DropdownMenu, Popover, Toast, Tooltip |
 | Layout | Accordion, Breadcrumb, Carousel, PageLinks, TableOfContents, Tabs |
-| Data | DataTable, DataTableActions, SearchFilterBar, ServerDataTable, Table |
+| Data | DataTable, DataTableActions, Diagram, SearchFilterBar, ServerDataTable, Table |
 | Charts | BarChart, DonutChart, LineChart, Sparkline, TrendChart |
 | Utilities | `cn`, `highlightCode`, `languageOf`, `matchesQuery`, `sortItems`, `visibleOptions` |
 

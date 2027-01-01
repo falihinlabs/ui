@@ -22,6 +22,8 @@ export { Avatar, AvatarGroup, type AvatarProps } from "./Avatar";
 export { Badge, type BadgeProps } from "./Badge";
 export { Button, buttonVariants, type ButtonProps } from "./Button";
 export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardImage, CardTitle, type CardProps } from "./Card";
+export { Diagram, type DiagramProps } from "./Diagram";
+export { diagramTheme, withStyles } from "./diagramTheme";
 export { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "./Dialog";
 export { Input, type InputProps } from "./Input";
 export { Label } from "./Label";
