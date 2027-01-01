@@ -1,5 +1,11 @@
 # @falihinlabs/ui
 
+## 0.2.0-rc.1
+
+### Minor Changes
+
+- New component Diagram: flowcharts, sequences and other diagrams from text in the colors of the theme. It is built on Mermaid, and boxes of a flowchart can be `accent`, `muted` or `code`.
+
 ## 0.1.1
 
 ### Patch Changes
